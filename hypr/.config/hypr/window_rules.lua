@@ -46,3 +46,10 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- screenshot service full that grim and slurp whatever rule
+hl.window_rule({
+    match = { class = "^(com\\.gabm\\.satty)$"},
+    float = true,
+    center = true,
+})
