@@ -38,7 +38,7 @@ hl.monitor({
 -- Set programs that you use
 terminal    = "kitty"
 fileManager = "dolphin"
-menu        = "hyprlauncher"
+menu        = "wofi --show drun"
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
