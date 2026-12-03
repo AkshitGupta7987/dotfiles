@@ -15,5 +15,8 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("waypaper --restore")
   hl.exec_cmd("copyq --start-server")
   hl.exec_cmd("swayosd-server")
+
+  --some screensharing fix:
+  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 end)
 
