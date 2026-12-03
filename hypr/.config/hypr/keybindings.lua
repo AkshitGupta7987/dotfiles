@@ -63,3 +63,12 @@ hl.bind("ALT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract stdin s
 --shutting down and lockscreen
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("pkill wlogout || wlogout -b 5"))
+
+-- 3-finger pinch zoom on trackpad
+hl.gesture({
+    fingers = 3,
+    direction = "pinch",
+    action = "cursor_zoom",
+    zoom_level = 1,
+    mode = "live",
+})
