@@ -1,0 +1,4 @@
+layout splits
+launch nvim -c "autocmd UIEnter * ++once NvimTreeOpen"
+launch --location=vsplit --bias=28
+focus_os_window
