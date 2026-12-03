@@ -53,3 +53,40 @@ hl.window_rule({
     float = true,
     center = true,
 })
+
+-- Games rules:
+-- Heroic Games Launcher main window (optional: float = true if you prefer it floating)
+hl.window_rule({
+    match = { class = "^(heroic)$" },
+    float = true,
+    size = { 1200, 760 },
+    center = true,
+})
+
+-- Heroic file pickers / prefix dialogs
+hl.window_rule({
+    match = { class = "^(heroic)$", title = "^(Open|Select|Choose|Add).*$" },
+    float = true,
+    center = true,
+})
+
+-- Float all Steam windows (Friends List, Settings, dialogs)
+hl.window_rule({
+    match = { class = "^(steam)$" },
+    float = true,
+})
+
+-- Give the main Steam library window a clean centered size
+hl.window_rule({
+    match = { class = "^(steam)$", initial_title = "^(Steam)$" },
+    size = { 1280, 800 },
+    center = true,
+})
+
+-- Wine / Proton / Windows game executables (prevents forced half-screen tiling & cursor escape)
+hl.window_rule({
+    match = { class = "^(steam_app_.*|.*\\.exe)$" },
+    float = true,
+    fullscreen = true,
+    immediate = true,
+})
