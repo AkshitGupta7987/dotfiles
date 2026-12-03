@@ -90,3 +90,14 @@ hl.window_rule({
     fullscreen = true,
     immediate = true,
 })
+
+-- windows maximising
+-- Maximize (keeps Waybar and gaps)
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
+
+-- True fullscreen (fills entire screen)
+--hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
+-- just press F11 for this option (the option just above)
+
+-- Decoupled fullscreen_state (e.g., Hyprland fullscreens window, app stays windowed)
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen_state({ action = "toggle", internal = 2, client = 0 }))
