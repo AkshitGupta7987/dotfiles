@@ -14,5 +14,6 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("awww-daemon")
   hl.exec_cmd("waypaper --restore")
   hl.exec_cmd("copyq --start-server")
+  hl.exec_cmd("swayosd-server")
 end)
 
