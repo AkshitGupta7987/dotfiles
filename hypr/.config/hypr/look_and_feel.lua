@@ -119,3 +119,8 @@ hl.config({
     },
 })
 
+-- cursor theme
+hl.env("HYPRCURSOR_THEME", "Calcite-Cursors")
+hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Calcite-Cursors")
+hl.env("XCURSOR_SIZE", "24")

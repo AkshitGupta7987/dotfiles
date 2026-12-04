@@ -19,4 +19,7 @@ hl.on("hyprland.start", function ()
   --some screensharing fix:
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 end)
+  
+  --cursor theme
+  hl.exec_cmd("hyprctl setcursor Calcite-Cursors 24")
 
