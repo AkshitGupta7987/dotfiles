@@ -27,6 +27,21 @@ window#waybar {
     margin: 0 2px;
 }
 
+#tray {
+    padding: 4px 10px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #f38ba8;
+}
+
+
+
 #workspaces {
     padding: 2px 6px;
 }
