@@ -49,9 +49,27 @@
         "separate-outputs": true
     },
 
-    "clock": {
+"clock": {
         "format": "  {:%H:%M  |  %a, %d %b}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+        "format-alt": "  {:%H:%M:%S  |  %a, %d %b %Y}",
+        "interval": 1,
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "days": "<span color='#cdd6f4'><b>{}</b></span>",
+                "weeks": "<span color='#94e2d5'><b>W{}</b></span>",
+                "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        },
+        "on-click-right": "mode",
+        "on-scroll-up": "shift_up",
+        "on-scroll-down": "shift_down"
     },
 
     "tray": {
