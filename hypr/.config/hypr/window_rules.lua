@@ -110,6 +110,7 @@ hl.window_rule({
 -- OTD opens floating
 hl.window_rule({
     match = { class = "OpenTabletDriver.UX" },
+    workspace = "special:magic silent",
     float = true,
     center = true,
     size = "960 640", -- optional: adjust width/height to preference
