@@ -5,3 +5,6 @@ source = "builtin"
 builtin = "Catppuccin"
 pure_black_dark = false
 sync_color_scheme = true
+
+[theme.templates]
+builtin_ids = [ "cava", "gtk3", "gtk4", "hyprland", "qt", "kcolorscheme" ]
