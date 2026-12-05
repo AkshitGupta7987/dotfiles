@@ -1,0 +1,28 @@
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+enabled = true
+layer = "top"
+reserve_space = true
+
+# Full-width docked square geometry
+thickness = 30
+margin_ends = 0
+margin_edge = -1
+radius = 0
+radius_bottom_left = 6
+radius_bottom_right = 6
+concave_edge_corners = false
+
+# Solid surface + thin 1px border
+background_opacity = 1.0
+compositor_blur = false
+shadow = false
+contact_shadow = false
+border_width = 1.0
+
+# --- Border color test (swap between Option A & Option B) ---
+border = "#45475a" # Option A: Catppuccin Mocha Surface 1 (neutral slate)
+# border = "#b4befe" # Option B: Catppuccin Mocha Lavender
