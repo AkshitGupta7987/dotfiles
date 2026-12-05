@@ -107,6 +107,14 @@ hl.window_rule({
     immediate = true,
 })
 
+-- OTD opens floating
+hl.window_rule({
+    match = { class = "OpenTabletDriver.UX" },
+    float = true,
+    center = true,
+    size = "960 640", -- optional: adjust width/height to preference
+})
+
 -- windows maximising
 -- Maximize (keeps Waybar and gaps)
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))

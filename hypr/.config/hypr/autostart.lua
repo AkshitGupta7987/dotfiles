@@ -10,6 +10,8 @@
 hl.on("hyprland.start", function () 
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
 
+  --starting otd
+  hl.exec_cmd("otd-gui --minimized")
   --starting noctalia
   hl.exec_cmd("noctalia")
 
