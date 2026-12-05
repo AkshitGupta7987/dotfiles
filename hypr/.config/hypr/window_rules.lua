@@ -47,6 +47,13 @@ hl.window_rule({
     float = true,
 })
 
+-- Noctalia Settings
+hl.window_rule({
+    match = { class = "dev.noctalia.Noctalia" },
+    float = true,
+    size = "monitor_w*0.5625 monitor_h*0.85",
+})
+
 -- screenshot service full that grim and slurp whatever rule
 hl.window_rule({
     match = { class = "^(com\\.gabm\\.satty)$"},
