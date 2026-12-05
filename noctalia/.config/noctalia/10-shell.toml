@@ -1,0 +1,28 @@
+[shell]
+# Sharp square corners & borders across popout panels to match your bar
+corner_radius_scale = 0.25        # 0.0 = pure square, 0.25 = subtle rounding, 1.0 = default
+popup_borders = true
+button_borders = true
+circular_avatar = false
+
+# Panel anchor & position
+control_center_position = "top_right"
+open_near_click_control_center = true
+floating_offset = 6
+
+[control_center]
+sidebar = "compact"               # "full" | "compact" | "none"
+sidebar_section = "none"          # clean focused popup when clicking volume/network/media widgets
+width = 680                       # 600–1200 (scales down automatically in compact/none modes)
+
+# Home tab cleanup
+show_shortcut_labels = false      # icon-only quick toggles grid
+show_session_button = false       # hides redundant header power button (already on your bar)
+show_avatar_border = true
+hidden_tabs = ["weather", "screen-time"]
+
+[control_center.media]
+show_visualizer = true
+
+[control_center.calendar]
+show_events_card = false
