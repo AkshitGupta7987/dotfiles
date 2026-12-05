@@ -33,6 +33,8 @@ border_width = 1.0
 ##################
 
 start = ["launcher", "ram", "gpu", "workspaces", "active_window"]
+center = ["clock"]
+end = ["media", "network", "tray", "clipboard", "notifications", "bluetooth","spacer", "volume", "brightness", "battery","spacer", "control-center", "session"]
 
 # workspaces
 [widget.workspaces]
@@ -54,3 +56,43 @@ occupied_color = "secondary"
 empty_color = "surface_container"
 urgent_color = "error"
 change_color_on_hover = true
+
+
+#the clock
+[widget.clock]
+format = "{:%a %d %b  %H:%M}"        # e.g., Sat 05 Dec  22:26 (or "{:%H:%M}" for time-only)
+tooltip_format = "{:%A, %B %d, %Y}" # full date shown on hover
+
+#media player
+[widget.media]
+# Visibility & auto-hide
+hide_when_no_media = true         # hide when no MPRIS player is active
+
+album_art_only = false            # true = compact artwork-only badge
+hide_album_art = false            # true = text-only without artwork or fallback icon
+art_size = 18                     # artwork size in pixels before scale
+capsule_radius = 4                # 0 = square corners, higher = rounded/circular
+rotate_album_art = false          # spin album art while playing
+
+# Track text & width bounds
+hide_artist = false               # true = show track title only
+artist_first = false              # true = "Artist - Title", false = "Title - Artist"
+min_length = 80                   # min widget width in px
+max_length = 220                  # max widget width in px
+title_scroll = "on_hover"         # "none" | "always" | "on_hover"
+
+#network
+[widget.network]
+# Always show SSID next to the Wi-Fi icon
+show_label = true
+peek = false
+vpn_status = "both"
+show_vpn_label = false
+
+# Square pill background & custom color
+capsule = true
+capsule_radius = 4.0              # lower = sharper square corners (0.0 = pure rectangle)
+capsule_thickness = 0.76          # height fraction inside the bar (1.0 fills full bar height)
+capsule_fill = "#cba6f7"          # Catppuccin Mocha Mauve (or "#89b4fa" Blue / "#b4befe" Lavender / "#313244" Surface0)
+capsule_opacity = 1.0
+color = "#11111b"
