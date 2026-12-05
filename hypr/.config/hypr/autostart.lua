@@ -11,6 +11,9 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("swayosd-server")
 
+  --starting noctalia
+  hl.exec_cmd("noctalia")
+
   --some screensharing fix:
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 end)
