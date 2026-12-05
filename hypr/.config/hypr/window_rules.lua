@@ -4,6 +4,15 @@
 
 -- See https://wiki.hypr.land/configuring/core/rules/
 
+-- noctalia layer rule fix
+hl.layer_rule({
+  name = "noctalia-no-anim",
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  no_anim = true,
+})
+
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
