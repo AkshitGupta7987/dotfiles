@@ -63,9 +63,8 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 -- sceenshot
-hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | satty -f - --copy-command wl-copy'))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S'))
-hl.bind("ALT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract stdin stdout 2>/dev/null | wl-copy'))
+hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
 
 --shutting down and lockscreen
 hl.bind(mainMod .. "+L", hl.dsp.exec_cmd(ipc .. "session lock"))

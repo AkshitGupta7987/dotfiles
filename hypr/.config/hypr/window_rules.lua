@@ -63,13 +63,6 @@ hl.window_rule({
     size = "monitor_w*0.5625 monitor_h*0.85",
 })
 
--- screenshot service full that grim and slurp whatever rule
-hl.window_rule({
-    match = { class = "^(com\\.gabm\\.satty)$"},
-    float = true,
-    center = true,
-})
-
 -- Games rules:
 -- Heroic Games Launcher main window (optional: float = true if you prefer it floating)
 hl.window_rule({
