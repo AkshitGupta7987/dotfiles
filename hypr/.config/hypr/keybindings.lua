@@ -69,8 +69,8 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim - | tee ~/Pictures/Screenshots/$(
 hl.bind("ALT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tesseract stdin stdout 2>/dev/null | wl-copy'))
 
 --shutting down and lockscreen
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("pkill wlogout || wlogout -b 5"))
+hl.bind(mainMod .. "+L", hl.dsp.exec_cmd(ipc .. "session lock"))
+hl.bind(mainMod .. "+SHIFT+Escape", hl.dsp.exec_cmd(ipc .. "session shutdown")) 
 
 -- 3-finger pinch zoom on trackpad
 hl.gesture({
