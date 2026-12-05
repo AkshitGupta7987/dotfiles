@@ -1,0 +1,7 @@
+[theme]
+mode = "dark"
+shell_mode = "follow"
+source = "builtin"
+builtin = "Catppuccin"
+pure_black_dark = false
+sync_color_scheme = true
