@@ -133,3 +133,6 @@ require("autostart")
 require("keybindings")
 require("look_and_feel")
 require("window_rules")
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()
