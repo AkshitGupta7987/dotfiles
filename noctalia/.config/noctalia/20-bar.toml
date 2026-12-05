@@ -66,6 +66,7 @@ tooltip_format = "{:%A, %B %d, %Y}" # full date shown on hover
 #media player
 [widget.media]
 # Visibility & auto-hide
+show_progress = true
 hide_when_no_media = true         # hide when no MPRIS player is active
 
 album_art_only = false            # true = compact artwork-only badge
