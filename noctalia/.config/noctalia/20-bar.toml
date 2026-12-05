@@ -24,5 +24,33 @@ contact_shadow = false
 border_width = 1.0
 
 # --- Border color test (swap between Option A & Option B) ---
-border = "#45475a" # Option A: Catppuccin Mocha Surface 1 (neutral slate)
-# border = "#b4befe" # Option B: Catppuccin Mocha Lavender
+# border = "#45475a" # Option A: Catppuccin Mocha Surface 1 (neutral slate)
+ border = "#b4befe" # Option B: Catppuccin Mocha Lavender
+
+
+##################
+##### WIDGETS ####
+##################
+
+start = ["launcher", "ram", "gpu", "workspaces", "active_window"]
+
+# workspaces
+[widget.workspaces]
+style = "regular"                 # restores squarish pills on all workspaces
+label_source = "id"               # "id" (numbers) or "name" (custom Hyprland workspace names)
+show_labels = true
+labels_only_when_occupied = true  # occupied + active show labels; empty stay small
+hide_when_empty = false           # keeps workspace slots visible (set true to hide empty ones)
+
+# Squarish geometry
+capsule_radius = 3                # lower = sharper square corners (0 = pure rectangle)
+pill_scale = 0.85
+active_pill_size = 2.0
+inactive_pill_size = 1.0
+
+# Catppuccin Mocha palette roles
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "surface_container"
+urgent_color = "error"
+change_color_on_hover = true
