@@ -5,12 +5,17 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 10,
+        gaps_in  = 4,
+        gaps_out = {
+            top = 10,
+            right = 4,
+            bottom = 4,
+            left = 4,
+        }
     },
 
     decoration = {
-        rounding       = 20,
+        rounding       = 6,
         rounding_power = 2,
 
         shadow = {
