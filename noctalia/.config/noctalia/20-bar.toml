@@ -32,7 +32,7 @@ border_width = 1.0
 ##### WIDGETS ####
 ##################
 
-start = ["launcher", "ram", "gpu", "workspaces", "active_window"]
+start = ["launcher", "wallpaper", "spacer", "ram","spacer","workspaces", "active_window"]
 center = ["clock"]
 end = ["media", "network", "tray", "clipboard", "notifications", "bluetooth","spacer", "volume", "brightness", "battery","spacer", "control-center", "session"]
 
