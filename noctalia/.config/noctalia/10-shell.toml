@@ -5,6 +5,9 @@ popup_borders = true
 button_borders = true
 circular_avatar = false
 
+#font
+font_family = "Departure Mono"
+
 # Panel anchor & position
 control_center_position = "top_right"
 open_near_click_control_center = true
