@@ -63,8 +63,8 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 -- sceenshot
-hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
+hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region --annotate"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
 
 --shutting down and lockscreen
 hl.bind(mainMod .. "+L", hl.dsp.exec_cmd(ipc .. "session lock"))
