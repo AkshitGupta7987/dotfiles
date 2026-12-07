@@ -39,15 +39,17 @@ end = ["media", "network", "tray", "clipboard", "notifications", "bluetooth","sp
 # workspaces
 [widget.workspaces]
 style = "regular"                 # restores squarish pills on all workspaces
-label_source = "id"               # "id" (numbers) or "name" (custom Hyprland workspace names)
+show_icons = true
+max_label_chars = 12
+label_source = "name"               # "id" (numbers) or "name" (custom Hyprland workspace names)
 show_labels = true
 labels_only_when_occupied = true  # occupied + active show labels; empty stay small
 hide_when_empty = false           # keeps workspace slots visible (set true to hide empty ones)
 
 # Squarish geometry
 capsule_radius = 3                # lower = sharper square corners (0 = pure rectangle)
-pill_scale = 0.85
-active_pill_size = 2.0
+pill_scale = 1 
+active_pill_size = 3.0
 inactive_pill_size = 1.0
 
 # Catppuccin Mocha palette roles
