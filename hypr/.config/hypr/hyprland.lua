@@ -138,3 +138,6 @@ require("window_rules")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
+
+-- workspace rules
+require("workspaces")

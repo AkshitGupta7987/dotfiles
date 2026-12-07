@@ -8,7 +8,7 @@ ipc = "noctalia msg "
 -- noctalia binds --
 -- Core Binds
 hl.bind(mainMod .. "+Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind(mainMod .. "+P", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind(mainMod .. "+Shift+P", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
@@ -28,7 +28,11 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+
+-- dwindle
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- toggles vertical or horizontal
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("swapsplit")) -- swaps horzontal things among themselves or vertical things among each other eh just do it you will understand
+hl.bind(mainMod .. " + R ", hl.dsp.layout("movetoroot")) -- makes the current window the big vertical one
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -78,3 +82,58 @@ hl.gesture({
     zoom_level = 1,
     mode = "live",
 })
+
+-- Closing all windows in a workspace
+local function closeAllWindows()
+    local windows = hl.get_windows()
+
+    for _,w in pairs(windows) do
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+    end
+end
+
+local function closeAllWindowsCurrentWorkspace()
+    local cws = hl.get_active_special_workspace() or hl.get_active_workspace()
+    local windows = hl.get_windows({ workspace = cws })
+
+    for _,w in pairs(windows) do
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+    end
+end
+
+hl.bind(mainMod .. " + SHIFT + BackSpace", closeAllWindowsCurrentWorkspace )
+-- hl.bind("SUPER + Delete", closeAllWindows ) --uncomment at your own risk
+
+
+--moving all windoes to some other
+---@param ws HL.Workspace
+---@param follow boolean
+---@return nil
+local function moveWindowsCurrentWorkspace(ws, follow)
+    local cws = hl.get_active_special_workspace() or hl.get_active_workspace()
+    local windows = hl.get_windows({ workspace = cws })
+
+    for _, w in pairs(windows) do
+        hl.dispatch(
+            hl.dsp.window.move({
+                window = w,
+                workspace = ws,
+                follow = follow
+            })
+        )
+    end
+end
+
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mainMod .. " + SHIFT + ALT + " .. key, function()
+        moveWindowsCurrentWorkspace(i, true)
+    end)
+end
+
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mainMod .. " + CTRL + ALT + " .. key, function()
+        moveWindowsCurrentWorkspace(i, false)
+    end)
+end
