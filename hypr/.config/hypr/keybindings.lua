@@ -29,11 +29,6 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
--- dwindle
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- toggles vertical or horizontal
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("swapsplit")) -- swaps horzontal things among themselves or vertical things among each other eh just do it you will understand
-hl.bind(mainMod .. " + R ", hl.dsp.layout("movetoroot")) -- makes the current window the big vertical one
-
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
