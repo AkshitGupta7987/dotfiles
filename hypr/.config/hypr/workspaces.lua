@@ -1,9 +1,8 @@
 -- Per-workspace layouts + persistence
 hl.workspace_rule({ workspace = "1", persistent = true })
-hl.workspace_rule({ workspace = "2", layout = "dwindle",   persistent = true })
-hl.workspace_rule({ workspace = "3", layout = "scrolling", persistent = true })
-hl.workspace_rule({ workspace = "4", layout = "master",    persistent = true })
-
+hl.workspace_rule({ workspace = "2", layout = "dwindle",   default_name = "2:dwindle",   persistent = true })
+hl.workspace_rule({ workspace = "3", layout = "scrolling", default_name = "3:scrolling", persistent = true })
+hl.workspace_rule({ workspace = "4", layout = "master",    default_name = "4:master",    persistent = true })
 -- Scrolling layout config (base 0.5 width, fit instead of auto-center on every move)
 hl.config({
     scrolling = {
@@ -37,18 +36,21 @@ end
 hl.bind(mainMod .. " + H", layout_bind({
     dwindle   = hl.dsp.layout("togglesplit"),
     scrolling = hl.dsp.layout("consume_or_expel next"),
+    master = hl.dsp.layout("swapwithmaster master"),
 }))
 
 -- SUPER + J: swap halves of split (dwindle) | shrink active column width (scrolling)
 hl.bind(mainMod .. " + J", layout_bind({
     dwindle   = hl.dsp.layout("swapsplit"),
     scrolling = hl.dsp.layout("colresize -0.1"),
+    master = hl.dsp.layout("swapprev loop"),
 }))
 
 -- SUPER + K: promote window to root half (dwindle) | grow active column width (scrolling)
 hl.bind(mainMod .. " + K", layout_bind({
     dwindle   = hl.dsp.layout("movetoroot"),
     scrolling = hl.dsp.layout("colresize +0.1"),
+    master = hl.dsp.layout("swapnext loop")
 }))
 
 -- SUPER + SHIFT + J / K: swap columns left/right on the scrolling strip
@@ -83,3 +85,24 @@ hl.bind(mainMod .. " + SHIFT + mouse_down", layout_bind({
 hl.bind(mainMod .. " + SHIFT + mouse_up", layout_bind({
     scrolling = hl.dsp.layout("move -col"),
 }), { mouse = true })
+
+-- A pure float workspace
+-- Workspace 5: dedicated gaming / floating workspace
+hl.workspace_rule({
+    workspace    = "5",
+    default_name = "5:float",
+    persistent   = true,
+})
+
+-- Force every window opened on Workspace 5 to float automatically
+hl.window_rule({
+    name  = "ws5_all_float",
+    match = { workspace = "5" },
+    float = true,
+})
+
+-- Cycle through floating windows and bring the focused one to the front
+hl.bind("ALT + Tab", function()
+    hl.dispatch(hl.dsp.window.cycle_next({ floating = true }))
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
