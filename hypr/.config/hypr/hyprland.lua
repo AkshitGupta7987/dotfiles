@@ -144,3 +144,6 @@ require("workspaces")
 
 --workspace 1 decorations
 require("workspace1")
+
+-- shaders for windows
+require("shader")

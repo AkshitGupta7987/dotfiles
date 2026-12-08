@@ -1,0 +1,9 @@
+cfdfluid
+electric wave
+fire
+flyeye
+glitch
+heat-melt
+moltenbismuth *
+synapse open **
+synapse parametric ** // same thing just with denser synapse
