@@ -141,3 +141,6 @@ require("noctalia").apply_theme()
 
 -- workspace rules
 require("workspaces")
+
+--workspace 1 decorations
+require("workspace1")
