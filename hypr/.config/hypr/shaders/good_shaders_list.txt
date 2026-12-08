@@ -7,3 +7,6 @@ heat-melt
 moltenbismuth *
 synapse open **
 synapse parametric ** // same thing just with denser synapse
+
+
+winner: vhs
