@@ -10,6 +10,15 @@ hl.window_rule({
 -- window close
 hl.window_rule({
     name = "close_shader",
+    match = { class = ".*",
+            title = "^(.+)$",
+            modal = false},
+    tag = "+shader_close:" .. shader_dir .. "close/vhs_close.glsl"
+})
+
+-- lets hope for the best:
+hl.window_rule({
+    name = "moving_shader",
     match = { class = ".*"},
-    tag = "*shader_close:" .. shader_dir .. "close/vhs_close.glsl"
+    tag = "+shader_move:" .. shader_dir .. "custom/nanika.glsl",
 })

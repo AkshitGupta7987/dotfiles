@@ -1,5 +1,5 @@
 #version 320 es
-// @duration 0.6
+// @duration 0.3
 precision highp float;
 
 in vec2 v_texcoord;
