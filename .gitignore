@@ -5,3 +5,6 @@
 # Auto-generated Noctalia theme & fontconfig cache
 hypr/.config/hypr/noctalia.lua
 fonts/.local/share/fonts/.uuid
+
+# qylock folder
+qylock/
