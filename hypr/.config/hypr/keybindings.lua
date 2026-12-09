@@ -66,7 +66,7 @@ hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region --annotate"))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
 
 --shutting down and lockscreen
-hl.bind(mainMod .. "+L", hl.dsp.exec_cmd(ipc .. "session lock"))
+hl.bind(mainMod .. "+L", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/share/quickshell-lockscreen/lock.sh"))
 hl.bind(mainMod .. "+SHIFT+Escape", hl.dsp.exec_cmd(ipc .. "session shutdown")) 
 
 -- 3-finger pinch zoom on trackpad

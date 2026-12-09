@@ -1,0 +1,17 @@
+[idle]
+behavior_order = ["lock", "screen-off", "suspend"]
+
+[idle.behavior.lock]
+enabled = true
+timeout = 300          # 5 minutes -> native lock screen
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 330          # 5.5 minutes -> turns monitors off, wakes automatically on input
+action = "screen_off"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 900          # 15 minutes -> waits for lock screen to render before suspending
+action = "lock_and_suspend"
