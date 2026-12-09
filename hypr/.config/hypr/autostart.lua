@@ -12,10 +12,15 @@ hl.on("hyprland.start", function ()
 
   --starting otd
   hl.exec_cmd("otd-gui --minimized")
+
   --starting noctalia
   hl.exec_cmd("noctalia")
+
   -- starting hyprpm shaders
   hl.exec_cmd("hyprpm reload -n")
+
+  -- starting hypridle
+  hl.exec_cmd("hypridle")
 
   --some screensharing fix:
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
