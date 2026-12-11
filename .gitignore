@@ -6,5 +6,6 @@
 hypr/.config/hypr/noctalia.lua
 fonts/.local/share/fonts/.uuid
 
-# qylock folder
+# qylock folder and plymouth folder
 qylock/
+plymouth-themes/
